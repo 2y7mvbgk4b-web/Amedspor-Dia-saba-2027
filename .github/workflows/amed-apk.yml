@@ -1,4 +1,4 @@
-name: Amedspor Penalti Android APK Derleme
+name: Amedspor Penalti APK
 on:
 push:
 branches:
@@ -20,11 +20,11 @@ uses: actions/setup-java@v4
 with:
 distribution: temurin
 java-version: "21"
-- name: Web Dosyalarini Hazirla
+- name: Web Dosyasini Hazirla
 run: |
 mkdir -p www
 cp amed_penalti.html www/index.html
-- name: Capacitor Kur ve APK Derle
+- name: Capacitor ve APK Derle
 run: |
 npm init -y
 npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
@@ -33,7 +33,7 @@ npx cap sync android
 cd android
 chmod +x gradlew
 ./gradlew assembleDebug
-- name: APK Dosyasini Yukle
+- name: APK Yukle
 uses: actions/upload-artifact@v4
 with:
 name: Amedspor-Penalti-APK
