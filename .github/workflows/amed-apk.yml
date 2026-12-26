@@ -14,12 +14,12 @@ uses: actions/checkout@v4
 - name: Node.js Kur
 uses: actions/setup-node@v4
 with:
-node-version: 22
+node-version: "22"
 - name: Java 21 Kur
 uses: actions/setup-java@v4
 with:
 distribution: temurin
-java-version: 21
+java-version: "21"
 - name: Web Dosyalarini Hazirla
 run: |
 mkdir -p www
